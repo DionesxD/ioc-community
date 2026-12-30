@@ -1,0 +1,15 @@
+{
+  "name": "ioc-community",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Demonstração de painel de infraestrutura e rede com dados fictícios e uma API simulada no estilo RouterOS.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node scripts/start.js",
+    "sim": "node src/sim/server.js",
+    "panel": "node src/panel/server.js",
+    "test": "node --test \"test/*.test.js\""
+  }
+}

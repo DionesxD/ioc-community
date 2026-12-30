@@ -1,0 +1,225 @@
+{
+  "notice": "Dados fictícios. Endereços reservados para documentação (RFC 5737).",
+  "sites": [
+    {
+      "id": "aurora",
+      "name": "Aurora",
+      "links": [
+        {
+          "id": "principal",
+          "interface": "ether1",
+          "gateway": "198.51.100.11",
+          "provider": "Operadora Fictícia A"
+        },
+        {
+          "id": "reserva",
+          "interface": "ether2",
+          "gateway": "203.0.113.11",
+          "provider": "Operadora Fictícia B"
+        }
+      ],
+      "devices": [
+        {
+          "ip": "192.0.2.11",
+          "name": "aurora-rt01",
+          "role": "router"
+        },
+        {
+          "ip": "192.0.2.12",
+          "name": "aurora-sw01",
+          "role": "switch"
+        },
+        {
+          "ip": "192.0.2.13",
+          "name": "aurora-ap01",
+          "role": "ap"
+        }
+      ]
+    },
+    {
+      "id": "boreal",
+      "name": "Boreal",
+      "links": [
+        {
+          "id": "principal",
+          "interface": "ether1",
+          "gateway": "198.51.100.21",
+          "provider": "Operadora Fictícia A"
+        },
+        {
+          "id": "reserva",
+          "interface": "ether2",
+          "gateway": "203.0.113.21",
+          "provider": "Operadora Fictícia B"
+        }
+      ],
+      "devices": [
+        {
+          "ip": "192.0.2.21",
+          "name": "boreal-rt01",
+          "role": "router"
+        },
+        {
+          "ip": "192.0.2.22",
+          "name": "boreal-sw01",
+          "role": "switch"
+        },
+        {
+          "ip": "192.0.2.23",
+          "name": "boreal-ap01",
+          "role": "ap"
+        }
+      ]
+    },
+    {
+      "id": "cerrado",
+      "name": "Cerrado",
+      "links": [
+        {
+          "id": "principal",
+          "interface": "ether1",
+          "gateway": "198.51.100.31",
+          "provider": "Operadora Fictícia A"
+        },
+        {
+          "id": "reserva",
+          "interface": "ether2",
+          "gateway": "203.0.113.31",
+          "provider": "Operadora Fictícia B"
+        }
+      ],
+      "devices": [
+        {
+          "ip": "192.0.2.31",
+          "name": "cerrado-rt01",
+          "role": "router"
+        },
+        {
+          "ip": "192.0.2.32",
+          "name": "cerrado-sw01",
+          "role": "switch"
+        },
+        {
+          "ip": "192.0.2.33",
+          "name": "cerrado-ap01",
+          "role": "ap"
+        },
+        {
+          "ip": "192.0.2.34",
+          "name": "cerrado-ap02",
+          "role": "ap"
+        }
+      ]
+    },
+    {
+      "id": "duna",
+      "name": "Duna",
+      "links": [
+        {
+          "id": "principal",
+          "interface": "ether1",
+          "gateway": "198.51.100.41",
+          "provider": "Operadora Fictícia A"
+        },
+        {
+          "id": "reserva",
+          "interface": "ether2",
+          "gateway": "203.0.113.41",
+          "provider": "Operadora Fictícia B"
+        }
+      ],
+      "devices": [
+        {
+          "ip": "192.0.2.41",
+          "name": "duna-rt01",
+          "role": "router"
+        },
+        {
+          "ip": "192.0.2.42",
+          "name": "duna-sw01",
+          "role": "switch"
+        },
+        {
+          "ip": "192.0.2.43",
+          "name": "duna-ap01",
+          "role": "ap"
+        }
+      ]
+    },
+    {
+      "id": "estuario",
+      "name": "Estuário",
+      "links": [
+        {
+          "id": "principal",
+          "interface": "ether1",
+          "gateway": "198.51.100.51",
+          "provider": "Operadora Fictícia A"
+        },
+        {
+          "id": "reserva",
+          "interface": "ether2",
+          "gateway": "203.0.113.51",
+          "provider": "Operadora Fictícia B"
+        }
+      ],
+      "devices": [
+        {
+          "ip": "192.0.2.51",
+          "name": "estuario-rt01",
+          "role": "router"
+        },
+        {
+          "ip": "192.0.2.52",
+          "name": "estuario-sw01",
+          "role": "switch"
+        },
+        {
+          "ip": "192.0.2.53",
+          "name": "estuario-ap01",
+          "role": "ap"
+        },
+        {
+          "ip": "192.0.2.54",
+          "name": "estuario-ap02",
+          "role": "ap"
+        }
+      ]
+    },
+    {
+      "id": "farol",
+      "name": "Farol",
+      "links": [
+        {
+          "id": "principal",
+          "interface": "ether1",
+          "gateway": "198.51.100.61",
+          "provider": "Operadora Fictícia A"
+        },
+        {
+          "id": "reserva",
+          "interface": "ether2",
+          "gateway": "203.0.113.61",
+          "provider": "Operadora Fictícia B"
+        }
+      ],
+      "devices": [
+        {
+          "ip": "192.0.2.61",
+          "name": "farol-rt01",
+          "role": "router"
+        },
+        {
+          "ip": "192.0.2.62",
+          "name": "farol-sw01",
+          "role": "switch"
+        },
+        {
+          "ip": "192.0.2.63",
+          "name": "farol-ap01",
+          "role": "ap"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+name: ioc-community
+
+x-base: &base
+  build: .
+  image: ioc-community:local
+  init: true
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: unless-stopped
+
+services:
+  sim:
+    <<: *base
+    command: ["node", "src/sim/server.js"]
+    environment:
+      SIM_HOST: 0.0.0.0
+      # Credencial de demonstração: só protege o simulador, dentro da rede interna.
+      SIM_USER: demo
+      SIM_PASSWORD: demo
+      # Defina SIM_SEED para repetir sempre a mesma sequência de quedas.
+      SIM_SEED: ${SIM_SEED:-}
+    networks: [interna]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:18081/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+  painel:
+    <<: *base
+    environment:
+      HOST: 0.0.0.0
+      SIM_URL: http://sim:18081
+      SIM_USER: demo
+      SIM_PASSWORD: demo
+    depends_on:
+      sim:
+        condition: service_healthy
+    networks: [interna, publica]
+    ports:
+      - "127.0.0.1:${PANEL_PORT:-8090}:8090"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8090/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+networks:
+  interna:
+    internal: true
+  publica:

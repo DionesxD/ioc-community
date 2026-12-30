@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Demonstração de painel de infraestrutura e rede com dados fictícios.">
+  <title>IOC Community | demonstração com dados fictícios</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <p class="notice"><strong>Dados fictícios.</strong> Unidades, aparelhos, endereços e quedas são inventados por um simulador. Nenhuma rede real aparece aqui.</p>
+
+  <header class="top">
+    <p class="brand">IOC Community <span>por Mr. J’s Lab</span></p>
+    <p class="collected" id="collected">Aguardando a primeira coleta</p>
+  </header>
+
+  <main>
+    <section class="summary" aria-labelledby="headline">
+      <h1 id="headline" aria-live="polite">Carregando as unidades…</h1>
+      <p id="subline"></p>
+      <p class="stale" id="stale" role="status" hidden></p>
+    </section>
+
+    <div class="board">
+      <section aria-labelledby="sites-title">
+        <div class="section-head">
+          <h2 id="sites-title">Unidades</h2>
+          <ul class="key" aria-label="Estados na linha do tempo">
+            <li><i class="swatch s-normal"></i>Normal</li>
+            <li><i class="swatch s-atencao"></i>Atenção</li>
+            <li><i class="swatch s-contingencia"></i>No reserva</li>
+            <li><i class="swatch s-offline"></i>Sem comunicação</li>
+          </ul>
+        </div>
+        <ul class="sites" id="sites"></ul>
+        <p class="axis" aria-hidden="true"><span>há 30 min</span><span>há 15 min</span><span>agora</span></p>
+      </section>
+
+      <section class="alerts" aria-labelledby="alerts-title">
+        <div class="section-head"><h2 id="alerts-title">Alertas abertos</h2></div>
+        <ul id="open-alerts" class="alert-list"></ul>
+        <h3>Encerrados há pouco</h3>
+        <ul id="resolved-alerts" class="alert-list resolved"></ul>
+      </section>
+    </div>
+
+    <section class="detail" id="detail" aria-labelledby="detail-title" hidden>
+      <div class="detail-head">
+        <div>
+          <h2 id="detail-title" tabindex="-1"></h2>
+          <p id="detail-status"></p>
+        </div>
+        <div class="provoke" role="group" aria-labelledby="provoke-title">
+          <p id="provoke-title">Provocar uma falha fictícia de 45 s</p>
+          <div>
+            <button type="button" data-kind="link-down">Derrubar link principal</button>
+            <button type="button" data-kind="link-degraded">Degradar link principal</button>
+            <button type="button" data-kind="site-down">Desligar a unidade</button>
+          </div>
+          <p class="feedback" id="feedback" role="status"></p>
+        </div>
+      </div>
+
+      <div class="links" id="links"></div>
+
+      <div class="charts">
+        <figure>
+          <figcaption>Latência por link, em ms</figcaption>
+          <div class="chart" id="chart-rtt"></div>
+        </figure>
+        <figure>
+          <figcaption>Tráfego recebido por link, em Mbit/s</figcaption>
+          <div class="chart" id="chart-traffic"></div>
+        </figure>
+      </div>
+      <details>
+        <summary>Ver as últimas leituras em tabela</summary>
+        <div class="scroll" tabindex="0" role="region" aria-label="Últimas leituras">
+          <table>
+            <thead><tr><th scope="col">Hora</th><th scope="col">Unidade</th><th scope="col">Latência principal</th><th scope="col">Latência reserva</th><th scope="col">Recebido principal</th><th scope="col">Recebido reserva</th></tr></thead>
+            <tbody id="readings"></tbody>
+          </table>
+        </div>
+      </details>
+
+      <h3>Aparelhos</h3>
+      <table class="devices">
+        <thead><tr><th scope="col">Aparelho</th><th scope="col">Estado</th><th scope="col">CPU</th><th scope="col">Memória</th><th scope="col">Ligado há</th></tr></thead>
+        <tbody id="devices"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>Demonstração independente, escrita do zero. Endereços das faixas de documentação da RFC 5737. MikroTik e RouterOS são marcas da Mikrotīkls SIA, sem vínculo com este projeto.</p>
+  </footer>
+</body>
+</html>

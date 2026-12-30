@@ -1,0 +1,1121 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "IOC Community",
+    "version": "0.1.0",
+    "description": "Contrato do painel e da API simulada. Todos os dados são fictícios. As rotas /devices imitam um subconjunto da API REST do RouterOS v7, em que todo valor é texto."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8090"
+    }
+  ],
+  "paths": {
+    "/api/overview": {
+      "get": {
+        "tags": [
+          "Painel"
+        ],
+        "summary": "Estado de todas as unidades e alertas",
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Overview"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sites/{siteId}/history": {
+      "get": {
+        "tags": [
+          "Painel"
+        ],
+        "summary": "Leituras dos últimos 30 minutos",
+        "parameters": [
+          {
+            "name": "siteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "aurora"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/History"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Erro",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PanelError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/demo/outages": {
+      "post": {
+        "tags": [
+          "Painel"
+        ],
+        "summary": "Provoca uma falha fictícia de 45 s",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "siteId",
+                  "kind"
+                ],
+                "properties": {
+                  "siteId": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "link-down",
+                      "link-degraded",
+                      "site-down"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Falha criada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Outage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Erro",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PanelError"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Erro",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PanelError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Erro",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PanelError"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Erro",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PanelError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/devices/{ip}/rest/system/identity": {
+      "get": {
+        "tags": [
+          "Simulador, estilo RouterOS"
+        ],
+        "summary": "Nome do aparelho",
+        "security": [
+          {
+            "basic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ip",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "192.0.2.11"
+          }
+        ],
+        "servers": [
+          {
+            "url": "http://sim:18081"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "name"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Credencial recusada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RouterError"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Aparelho simulado sem resposta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RouterError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/devices/{ip}/rest/system/resource": {
+      "get": {
+        "tags": [
+          "Simulador, estilo RouterOS"
+        ],
+        "summary": "CPU, memória e tempo ligado",
+        "security": [
+          {
+            "basic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ip",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "192.0.2.11"
+          }
+        ],
+        "servers": [
+          {
+            "url": "http://sim:18081"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Resource"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Credencial recusada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RouterError"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Aparelho simulado sem resposta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RouterError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/devices/{ip}/rest/interface": {
+      "get": {
+        "tags": [
+          "Simulador, estilo RouterOS"
+        ],
+        "summary": "Interfaces e contadores de bytes",
+        "security": [
+          {
+            "basic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ip",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "192.0.2.11"
+          }
+        ],
+        "servers": [
+          {
+            "url": "http://sim:18081"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Interface"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Credencial recusada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RouterError"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Aparelho simulado sem resposta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RouterError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/devices/{ip}/rest/tool/netwatch": {
+      "get": {
+        "tags": [
+          "Simulador, estilo RouterOS"
+        ],
+        "summary": "Sondas ICMP dos links",
+        "security": [
+          {
+            "basic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ip",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "192.0.2.11"
+          }
+        ],
+        "servers": [
+          {
+            "url": "http://sim:18081"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Netwatch"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Credencial recusada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RouterError"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Aparelho simulado sem resposta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RouterError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/devices/{ip}/rest/ip/route": {
+      "get": {
+        "tags": [
+          "Simulador, estilo RouterOS"
+        ],
+        "summary": "Rotas padrão e qual está ativa",
+        "security": [
+          {
+            "basic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ip",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "192.0.2.11"
+          }
+        ],
+        "servers": [
+          {
+            "url": "http://sim:18081"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Route"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Credencial recusada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RouterError"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Aparelho simulado sem resposta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RouterError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "basic": {
+        "type": "http",
+        "scheme": "basic"
+      }
+    },
+    "schemas": {
+      "PanelError": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "RouterError": {
+        "type": "object",
+        "required": [
+          "error",
+          "message",
+          "detail"
+        ],
+        "properties": {
+          "error": {
+            "type": "number"
+          },
+          "message": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      },
+      "Overview": {
+        "type": "object",
+        "required": [
+          "simulated",
+          "generatedAt",
+          "windowMs",
+          "collector",
+          "sites",
+          "alerts"
+        ],
+        "properties": {
+          "simulated": {
+            "type": "boolean"
+          },
+          "generatedAt": {
+            "type": "number"
+          },
+          "windowMs": {
+            "type": "number"
+          },
+          "collector": {
+            "type": "object",
+            "required": [
+              "ok",
+              "lastSuccessAt",
+              "error"
+            ],
+            "properties": {
+              "ok": {
+                "type": "boolean"
+              },
+              "lastSuccessAt": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "error": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "sites": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Site"
+            }
+          },
+          "alerts": {
+            "type": "object",
+            "required": [
+              "open",
+              "resolved"
+            ],
+            "properties": {
+              "open": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Alert"
+                }
+              },
+              "resolved": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Alert"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Site": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "status",
+          "availabilityPct",
+          "links",
+          "devices",
+          "timeline"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "atencao",
+              "contingencia",
+              "offline",
+              "desconhecido"
+            ]
+          },
+          "availabilityPct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Link"
+            }
+          },
+          "devices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Device"
+            }
+          },
+          "timeline": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "status",
+                "from",
+                "to"
+              ],
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "normal",
+                    "atencao",
+                    "contingencia",
+                    "offline",
+                    "desconhecido"
+                  ]
+                },
+                "from": {
+                  "type": "number"
+                },
+                "to": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Link": {
+        "type": "object",
+        "required": [
+          "id",
+          "gateway",
+          "provider",
+          "interface",
+          "status",
+          "active",
+          "rttMs",
+          "lossPct",
+          "rxMbps",
+          "txMbps"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "principal",
+              "reserva"
+            ]
+          },
+          "gateway": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "interface": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "degradado",
+              "fora",
+              "desconhecido"
+            ]
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "rttMs": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "lossPct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "rxMbps": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "txMbps": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      },
+      "Device": {
+        "type": "object",
+        "required": [
+          "ip",
+          "name",
+          "role",
+          "status",
+          "cpuPct",
+          "memoryPct",
+          "uptimeMs"
+        ],
+        "properties": {
+          "ip": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "router",
+              "switch",
+              "ap"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "atencao",
+              "fora",
+              "desconhecido"
+            ]
+          },
+          "cpuPct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "memoryPct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "uptimeMs": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      },
+      "Alert": {
+        "type": "object",
+        "required": [
+          "id",
+          "siteId",
+          "severity",
+          "title",
+          "detail",
+          "startedAt",
+          "endedAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "siteId": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "critica",
+              "alta",
+              "media"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "startedAt": {
+            "type": "number"
+          },
+          "endedAt": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      },
+      "History": {
+        "type": "object",
+        "required": [
+          "simulated",
+          "siteId",
+          "points"
+        ],
+        "properties": {
+          "simulated": {
+            "type": "boolean"
+          },
+          "siteId": {
+            "type": "string"
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "at",
+                "status",
+                "links"
+              ],
+              "properties": {
+                "at": {
+                  "type": "number"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "normal",
+                    "atencao",
+                    "contingencia",
+                    "offline",
+                    "desconhecido"
+                  ]
+                },
+                "links": {
+                  "type": "object",
+                  "required": [
+                    "principal",
+                    "reserva"
+                  ],
+                  "properties": {
+                    "principal": {
+                      "$ref": "#/components/schemas/Reading"
+                    },
+                    "reserva": {
+                      "$ref": "#/components/schemas/Reading"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Reading": {
+        "type": "object",
+        "required": [
+          "status",
+          "rttMs",
+          "lossPct",
+          "rxMbps",
+          "txMbps"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "degradado",
+              "fora",
+              "desconhecido"
+            ]
+          },
+          "rttMs": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "lossPct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "rxMbps": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "txMbps": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      },
+      "Outage": {
+        "type": "object",
+        "required": [
+          "siteId",
+          "kind",
+          "endsAt"
+        ],
+        "properties": {
+          "siteId": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "link-down",
+              "link-degraded",
+              "site-down"
+            ]
+          },
+          "endsAt": {
+            "type": "number"
+          }
+        }
+      },
+      "Resource": {
+        "type": "object",
+        "required": [
+          "architecture-name",
+          "board-name",
+          "cpu-load",
+          "free-memory",
+          "platform",
+          "total-memory",
+          "uptime",
+          "version"
+        ],
+        "properties": {
+          "architecture-name": {
+            "type": "string"
+          },
+          "board-name": {
+            "type": "string"
+          },
+          "cpu-load": {
+            "type": "string"
+          },
+          "free-memory": {
+            "type": "string"
+          },
+          "platform": {
+            "type": "string"
+          },
+          "total-memory": {
+            "type": "string"
+          },
+          "uptime": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
+      "Interface": {
+        "type": "object",
+        "required": [
+          ".id",
+          "name",
+          "type",
+          "running",
+          "disabled"
+        ],
+        "properties": {
+          ".id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "running": {
+            "type": "string"
+          },
+          "disabled": {
+            "type": "string"
+          },
+          "comment": {
+            "type": "string"
+          },
+          "rx-byte": {
+            "type": "string"
+          },
+          "tx-byte": {
+            "type": "string"
+          }
+        }
+      },
+      "Netwatch": {
+        "type": "object",
+        "required": [
+          ".id",
+          "host",
+          "type",
+          "status",
+          "since",
+          "loss-percent",
+          "comment",
+          "disabled"
+        ],
+        "properties": {
+          ".id": {
+            "type": "string"
+          },
+          "host": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "up",
+              "down"
+            ]
+          },
+          "since": {
+            "type": "string"
+          },
+          "loss-percent": {
+            "type": "string"
+          },
+          "rtt-avg": {
+            "type": "string"
+          },
+          "comment": {
+            "type": "string"
+          },
+          "disabled": {
+            "type": "string"
+          }
+        }
+      },
+      "Route": {
+        "type": "object",
+        "required": [
+          ".id",
+          "active",
+          "comment",
+          "distance",
+          "dst-address",
+          "gateway"
+        ],
+        "properties": {
+          ".id": {
+            "type": "string"
+          },
+          "active": {
+            "type": "string"
+          },
+          "comment": {
+            "type": "string"
+          },
+          "distance": {
+            "type": "string"
+          },
+          "dst-address": {
+            "type": "string"
+          },
+          "gateway": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

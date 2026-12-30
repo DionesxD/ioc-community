@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Subir com um comando
+        run: docker compose up --build --detach --wait --wait-timeout 120
+      - name: Provocar uma queda e esperar o alerta
+        run: |
+          curl -fsS http://localhost:8090/ | grep -q 'Dados fictícios'
+          for i in $(seq 20); do
+            curl -fsS http://localhost:8090/api/overview | jq -e '.collector.ok' && break
+            sleep 1
+          done
+          curl -fsS http://localhost:8090/api/overview | jq -e '.collector.ok and (.sites | length == 6)'
+          curl -fsS -X POST -H 'content-type: application/json' \
+            -d '{"siteId":"duna","kind":"site-down"}' http://localhost:8090/api/demo/outages
+          sleep 15
+          curl -fsS http://localhost:8090/api/overview \
+            | jq -e '.alerts.open | any(.siteId == "duna" and .severity == "critica")'
+      - name: O simulador não fica exposto no computador
+        run: '! curl -s --max-time 3 http://localhost:18081/health'
+      - if: failure()
+        run: docker compose logs
+      - if: always()
+        run: docker compose down
